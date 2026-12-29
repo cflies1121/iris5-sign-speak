@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Transit Rider Info, Signed</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to rider information</a>
+  <header class="top"><div class="brand"><span class="mark" aria-hidden="true">T</span><span>Rider information <small>Transit Rider Info, Signed</small></span></div><span id="mode" class="mode">Connecting…</span></header>
+  <main id="main">
+    <section class="intro">
+      <p class="eyebrow">Transit accessibility prototype</p>
+      <h1>Service updates, in sign language.</h1>
+      <p>Select an example announcement or enter your own to request an ASL avatar video. The written announcement always stays available.</p>
+    </section>
+    <div class="layout">
+      <section class="panel examples" aria-labelledby="sample-title">
+        <h2 id="sample-title">Example announcements</h2>
+        <p class="note">Fictional service examples — not live transit alerts.</p>
+        <div id="samples" class="samples"></div>
+        <form id="generate">
+          <label for="announcement">Announcement text</label>
+          <textarea id="announcement" maxlength="400" rows="4" required placeholder="Enter a short service update…"></textarea>
+          <div class="form-meta"><span id="count">0 / 400</span><span id="limit"></span></div>
+          <button id="submit" class="primary" type="submit" disabled>Generate signing video</button>
+        </form>
+      </section>
+      <section class="panel results" aria-labelledby="result-title">
+        <h2 id="result-title" tabindex="-1">Signing video</h2>
+        <div class="screen" id="screen">
+          <div id="placeholder"><span aria-hidden="true" class="play">▶</span><p>Your video will appear here.</p></div>
+          <video id="video" hidden controls playsinline preload="auto" aria-label="Generated signing video"></video>
+        </div>
+        <div id="status" role="status" aria-live="polite">Choose an announcement to begin.</div>
+        <div id="error" role="alert" hidden></div>
+        <button type="button" id="retry" hidden>Reload this video without generating again</button>
+        <div id="transcript-panel" hidden><h3>Written announcement</h3><p id="transcript"></p></div>
+        <p class="note safety">AI-generated signing needs review by fluent ASL users before use in real passenger service. Do not rely on this prototype for emergency or operational information.</p>
+      </section>
+    </div>
+  </main>
+  <footer>Independent hackathon prototype · Not an official transit agency service.</footer>
+</body>
+</html>
